@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Ім'я</th>
+          <th>Прізвище</th>
+          <th>Email</th>
+          <th>Місто</th>
+          <th>Телефон</th>
+          <th>Активний</th>
+          <th>Адреса</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for contact in contacts %}
+        <tr>
+          <td>{{ contact.id }}</td>
+          <td>{{ contact.first_name }}</td>
+          <td>{{ contact.last_name }}</td>
+          <td>{{ contact.email }}</td>
+          <td>{{ contact.city }}</td>
+          <td>{{ contact.phone }}</td>
+          <td>
+              {% if contact.active %}Активний{% else %}Деактивований{% endif %}
+          </td>
+          <td>{{ contact.address }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <form action="{{ url_for('add_contact') }}" method="post">
+        <div>
+            <label>Ім'я</label>
+            <input type="text" name="first_name" placeholder="Введіть ім'я" required>
+        </div>
+        <div>
+            <label>Прізвище</label>
+            <input type="text" name="last_name" placeholder="Введіть прізвище">
+        </div>
+        <div>
+            <label>Email</label>
+            <input type="text" name="email" placeholder="Введіть email">
+        </div>
+        <div>
+            <label>Місто</label>
+            <input type="text" name="city" placeholder="Введіть місто">
+        </div>
+        <div>
+            <label>Номер телефону</label>
+            <input type="text" name="phone" placeholder="Введіть номер телефону" required>
+        </div>
+        <div>
+            <label>Адреса</label>
+            <input type="text" name="address" placeholder="Введіть адресу">
+        </div>
+        <button type="submit">Додати</button>
+    </form>
+  </body>
+</html>
